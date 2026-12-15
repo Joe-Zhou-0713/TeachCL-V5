@@ -1,0 +1,11 @@
+# Optional override for an existing LMU Docker network.
+services:
+  teachcl:
+    networks:
+      - default
+      - lmu_database
+
+networks:
+  lmu_database:
+    external: true
+    name: ${TEACHCL_DB_NETWORK:?Set TEACHCL_DB_NETWORK to the existing network name}

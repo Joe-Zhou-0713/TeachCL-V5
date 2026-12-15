@@ -1,0 +1,16 @@
+services:
+  teachcl:
+    build: .
+    container_name: teachcl
+    restart: unless-stopped
+    env_file: ${TEACHCL_ENV_FILE:-.env}
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${TEACHCL_MEMORY_LIMIT:-1g}
+    ports:
+      - "127.0.0.1:${TEACHCL_PORT:-8501}:8501"
